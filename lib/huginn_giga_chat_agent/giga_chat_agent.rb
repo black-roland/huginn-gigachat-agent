@@ -19,7 +19,7 @@ module Agents
       ### Основные параметры
       `credentials`: Ключ авторизации для GigaChat API (обязательно)<br>
       `scope`: Версия API ('GIGACHAT_API_PERS', 'GIGACHAT_API_B2B' или 'GIGACHAT_API_CORP')<br>
-      `model`: Название модели (по умолчанию 'GigaChat')<br>
+      `model`: Название модели (по умолчанию 'GigaChat-3-Ultra')<br>
 
       ### Настройки генерации
       `system_prompt`: Системный промпт (по умолчанию 'Выдели основные мысли из статьи.')<br>
@@ -61,7 +61,7 @@ module Agents
       {
         'credentials' => '',
         'scope' => 'GIGACHAT_API_PERS',
-        'model' => 'GigaChat-Max',
+        'model' => 'GigaChat-3-Ultra',
         'system_prompt' => 'Выдели основные мысли из статьи.',
         'user_prompt' => '{{message}}',
         'temperature' => 0.3,
