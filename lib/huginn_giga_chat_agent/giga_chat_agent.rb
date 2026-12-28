@@ -165,7 +165,7 @@ module Agents
       headers['X-Session-ID'] = session_id if session_id.present?
 
       response = faraday.post(
-        "https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+        "https://api.giga.chat/v1/chat/completions",
         request_body.to_json,
         headers
       ) do |req|
