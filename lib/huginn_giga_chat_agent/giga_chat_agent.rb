@@ -115,8 +115,8 @@ module Agents
         if response && response['choices']
           create_completion_event(event.payload, response)
           log "Запрос к GigaChat успешен: #{response.inspect}"
-        else
-          error "Не удалось получить ответ от GigaChat"
+        elsif response
+          error "Не удалось получить ответ от GigaChat: неожиданный ответ без choices: #{response.inspect}"
         end
       end
     rescue => e
@@ -173,7 +173,21 @@ module Agents
         req.options[:timeout] = 30
       end
 
-      response.success? ? JSON.parse(response.body) : nil
+      unless response.success?
+        body = response.body
+        body_text = case body
+                    when String
+                      body.presence || "(пусто)"
+                    when nil
+                      "(пусто)"
+                    else
+                      body.inspect
+                    end
+        error "Не удалось получить ответ от GigaChat: HTTP #{response.status}, X-Request-ID: #{headers['X-Request-ID']}, тело: #{body_text}"
+        return nil
+      end
+
+      JSON.parse(response.body)
     end
 
     def faraday
